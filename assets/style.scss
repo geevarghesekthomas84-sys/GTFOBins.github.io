@@ -1,22 +1,49 @@
 ---
 ---
 
+// ===========================================================================
+// GTFOBins — bold redesign
+// Terminal-inspired, high-contrast theme with gradient accents, elevated
+// panels and glowing interactions. Dark and light modes share one palette.
+// All original class hooks and JS behaviour are preserved.
+// ===========================================================================
+
 :root[data-theme=dark] {
-    --foreground: #e6e6e6;
-    --background: #0f0f0f;
-    --faint: #666666;
-    --lighter: #2a1212;
-    --marked: #5a1a1a;
-    --hover: #ff4d4d;
+    --foreground: #e9e9ee;
+    --muted: #9a9aa7;
+    --background: #0a0a0d;
+    --surface: #141419;
+    --surface-2: #1c1c23;
+    --border: #2a2a34;
+    --faint: #5a5a66;
+    --lighter: #17171d;
+    --marked: rgba(255, 61, 84, 0.18);
+    --accent: #ff3d54;
+    --accent-2: #ff8a3d;
+    --hover: #ff6b7e;
+    --glow: rgba(255, 61, 84, 0.35);
+    --code-fg: #ff9fab;
+    --shadow: rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
 }
 
 :root[data-theme=light] {
-    --foreground: #000000;
-    --background: #ffffff;
-    --faint: #999999;
-    --lighter: #fff4f4;
-    --marked: #ffcccc;
-    --hover: #ff0000;
+    --foreground: #16161c;
+    --muted: #5b5b67;
+    --background: #f6f6f8;
+    --surface: #ffffff;
+    --surface-2: #fafafc;
+    --border: #e3e3ea;
+    --faint: #a6a6b2;
+    --lighter: #fff2f3;
+    --marked: rgba(214, 0, 35, 0.12);
+    --accent: #d60023;
+    --accent-2: #ff5a1f;
+    --hover: #ff2d4d;
+    --glow: rgba(214, 0, 35, 0.22);
+    --code-fg: #c01027;
+    --shadow: rgba(20, 20, 40, 0.12);
+    color-scheme: light;
 }
 
 :root[data-theme=dark] {
@@ -31,24 +58,38 @@
     }
 }
 
-$accent: #bf0707;
-$logo-backdrop: #ffffff;
-
 $foreground: var(--foreground);
+$muted: var(--muted);
 $background: var(--background);
+$surface: var(--surface);
+$surface-2: var(--surface-2);
+$border: var(--border);
 $faint: var(--faint);
 $lighter: var(--lighter);
 $marked: var(--marked);
+$accent: var(--accent);
+$accent-2: var(--accent-2);
 $hover: var(--hover);
+$glow: var(--glow);
+$code-fg: var(--code-fg);
+$shadow: var(--shadow);
+
+$accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
 
 $default-font-size: 16px;
 $code-font-size: 13px;
 $small-font-size: 14px;
 
-// layout
+$mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+$sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-$column-width: 800px;
-$grace-space: 200px;
+$radius: 12px;
+$radius-sm: 8px;
+
+// layout ---------------------------------------------------------------------
+
+$column-width: 820px;
+$grace-space: 220px;
 $layout-break: "(min-width: #{$column-width + $grace-space})";
 
 @media #{$layout-break} {
@@ -56,7 +97,7 @@ $layout-break: "(min-width: #{$column-width + $grace-space})";
         width: $column-width;
         margin-left: auto;
         margin-right: auto;
-        margin-top: 40px;
+        margin-top: 48px;
     }
 
     p {
@@ -65,69 +106,109 @@ $layout-break: "(min-width: #{$column-width + $grace-space})";
 }
 
 @media not all and #{$layout-break} {
+    body {
+        margin: 20px;
+    }
+
     .github-corner {
         display: none;
     }
 }
 
-// common tags
+// common tags ----------------------------------------------------------------
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-    font-family: system-ui, sans-serif;
+    font-family: $sans;
     font-size: $default-font-size;
     color: $foreground;
-    background: $background;
+    background:
+        radial-gradient(1200px 600px at 110% -10%, $glow, transparent 60%),
+        var(--background);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 60px;
 }
 
 code {
+    font-family: $mono;
     font-size: $code-font-size;
-    padding: 0.15em 0.25em;
-    border-radius: 0.25em;
-    color: $accent;
+    padding: 0.15em 0.4em;
+    border-radius: 0.35em;
+    color: $code-fg;
     background: $lighter;
+    border: 1px solid $border;
 }
 
 pre {
-    background: $lighter;
+    background: $surface-2;
     font-size: $code-font-size;
-    margin: 1rem 0; // to be coherent with the regular-sized text
+    margin: 1rem 0;
     position: relative;
     overflow: hidden;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    box-shadow: 0 6px 20px -12px $shadow;
+
+    // little "terminal window" accent bar
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: $accent-gradient;
+        opacity: 0.9;
+    }
 
     code {
         display: block;
+        border: none;
         border-radius: 0;
-        padding: 1em;
+        padding: 1.1em 1.2em;
         width: 100%;
         box-sizing: border-box;
         overflow-x: auto;
+        color: $foreground;
+        background: transparent;
     }
 
     button {
-        display: none;
         position: absolute;
-        top: 0;
+        top: 3px;
         right: 0;
         cursor: pointer;
         outline: none;
-        padding: 0.25em 0.5em;
-        border: 5px solid $background;
-        border-top: none;
-        border-right: none;
+        padding: 0.3em 0.7em;
+        border: none;
+        border-left: 1px solid $border;
+        border-bottom: 1px solid $border;
+        border-bottom-left-radius: $radius-sm;
+        font-family: $mono;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
         color: $accent;
-        background-color: $lighter;
+        background-color: $surface;
+        opacity: 0;
+        transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 
         &:hover {
-            color: $hover;
+            color: $background;
+            background: $accent-gradient;
         }
 
         &:active {
-            color: $lighter; // just to give some click feedback
+            transform: translateY(1px);
         }
     }
 
     &:hover button {
-        display: block;
+        opacity: 1;
     }
 }
 
@@ -139,19 +220,26 @@ blockquote {
     margin: 1em 0;
 
     p {
-        padding: 1em;
+        padding: 1em 1.2em;
         margin: 0;
-        background: $lighter;
+        background: $surface;
+        border-left: 3px solid $accent;
+        border-radius: 0 $radius-sm $radius-sm 0;
     }
 }
 
 hr {
     border: none;
     height: 1px;
-    background: $foreground;
+    background: $border;
+    margin: 2em 0;
 }
 
 a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color 0.15s ease;
+
     &:link, &:visited {
         color: $accent;
     }
@@ -159,26 +247,32 @@ a {
     &:hover {
         color: $hover;
 
-        & > *:not(svg) { // XXX not for the GitHub corner
+        & > *:not(svg) {
             color: $hover;
         }
     }
 }
 
 p {
-    line-height: 1.25;
+    line-height: 1.5;
+    color: $foreground;
 }
 
 fieldset {
-    border: 1px solid $faint;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
     position: relative;
     margin: 1em 0;
-    padding: 0 1em;
-    min-width: 0; // XXX needed to avoid outgrow with code blocks
+    padding: 0.25em 1em;
+    min-width: 0;
+    background: $surface;
 
     legend {
         color: $accent;
+        font-family: $mono;
         font-size: $small-font-size;
+        font-weight: 600;
+        letter-spacing: 0.02em;
         padding: 0 0.5em;
         position: absolute;
         background-color: $background;
@@ -187,54 +281,88 @@ fieldset {
 }
 
 ::selection {
-    background-color: $foreground;
-    color: $background;
+    background-color: $accent;
+    color: #fff;
 }
 
-// page title
+// page title -----------------------------------------------------------------
 
 h1 {
     display: flex;
-    column-gap: 0.5rem;
-    row-gap: 0.5rem;
+    column-gap: 0.75rem;
+    row-gap: 0.75rem;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    font-family: $mono;
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid $border;
+
+    .accent {
+        background: $accent-gradient;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 24px $glow;
+    }
+
+    a:link, a:visited {
+        text-decoration: none;
+        color: $muted;
+    }
 
     .buttons {
         display: flex;
-        column-gap: 0.5rem;
+        column-gap: 0.75rem;
         row-gap: 0.5rem;
         flex-wrap: wrap;
+        align-items: center;
 
         a.github-button {
-            visibility: hidden; // XXX avoid displaying the link text during loading
+            visibility: hidden;
         }
 
         span {
-            display: flex; // XXX get rid of sapce around
+            display: flex;
         }
 
         #theme-switcher {
             display: flex;
             align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid $border;
+            border-radius: 50%;
+            background: $surface;
             cursor: pointer;
             user-select: none;
+            color: $foreground;
+            transition: color 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
 
             &:hover {
-                color: $hover;
+                color: $accent;
+                border-color: $accent;
+                transform: rotate(25deg);
             }
         }
     }
 }
 
-// permalink on headings
+// permalink on headings ------------------------------------------------------
 
-h2, h3, h4, h5, h5 {
+h2, h3, h4, h5 {
+    font-family: $mono;
+    scroll-margin-top: 1rem;
+
     .permalink {
-        margin-left: 5px;
+        margin-left: 8px;
         text-decoration: none;
         visibility: hidden;
+        color: $faint;
 
         &::before {
             content: "#";
@@ -242,8 +370,8 @@ h2, h3, h4, h5, h5 {
     }
 
     &:target {
-        border-left: 5px solid $accent;
-        padding-left: 5px;
+        border-left: 4px solid $accent;
+        padding-left: 10px;
     }
 
     &:hover {
@@ -253,22 +381,43 @@ h2, h3, h4, h5, h5 {
     }
 }
 
-// list and search
+h2.function-name {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.2em 0.6em;
+    border-radius: $radius-sm;
+    background: $surface;
+    border: 1px solid $border;
+    border-left: 4px solid $accent;
+    font-size: 1.25rem;
+}
+
+// list and search ------------------------------------------------------------
 
 #search-toolbox {
-    padding-top: 1px; // XXX needed for scrollIntoView
-    margin-top: 80px;
-    margin-bottom: 20px;
-    position: relative; // XXX needed for tooltip sizing
+    padding-top: 1px;
+    margin-top: 40px;
+    margin-bottom: 28px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
 
     fieldset {
         padding: 1em;
-        border-color: $accent;
+        border-color: $border;
+        background: $surface;
 
         legend {
             color: $foreground;
             font-size: initial;
             font-weight: bold;
+        }
+
+        // the main filter box gets the spotlight
+        &:last-child {
+            border-color: $accent;
+            box-shadow: 0 0 0 1px $accent, 0 10px 30px -18px $glow;
         }
     }
 
@@ -276,11 +425,12 @@ h2, h3, h4, h5, h5 {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
+        gap: 0.4em;
 
         a {
-            background: $lighter;
+            background: $surface-2;
             font-size: initial;
-            border-radius: 0.25em;
+            border-radius: 999px;
 
             &:hover:before {
                 content: attr(data-title);
@@ -290,11 +440,12 @@ h2, h3, h4, h5, h5 {
                 position: absolute;
                 left: 10%;
                 right: 10%;
-                margin-top: 1.75rem; // XXX below the button
+                margin-top: 2rem;
                 padding: 1em;
                 color: $background;
                 background: $foreground;
-                border-radius: 0.25em;
+                border-radius: $radius-sm;
+                box-shadow: 0 12px 30px -10px $shadow;
                 pointer-events: none;
                 z-index: 1;
             }
@@ -302,19 +453,36 @@ h2, h3, h4, h5, h5 {
     }
 
     input {
-        // enlarge the click area
         margin: -1rem;
-        padding: 1rem;
-        background: transparent;
-
-        // adjust the width due to negative padding
-        width: calc(100% + 2rem);
-
+        padding: 1rem 1rem 1rem 2.4rem;
+        background:
+            no-repeat 0.9rem center / 1rem content-box
+            transparent;
+        width: calc(100% + 2rem - 1.4rem);
         color: $foreground;
+        font-family: $mono;
         font-size: 1rem;
         box-sizing: border-box;
         outline: none;
         border: none;
+
+        &::placeholder {
+            color: $faint;
+        }
+    }
+
+    // terminal-style prompt marker before the input
+    fieldset:last-child {
+        &::after {
+            content: "\276F"; // heavy right angle
+            position: absolute;
+            left: 1.9rem;
+            bottom: 1.05rem;
+            color: $accent;
+            font-family: $mono;
+            font-weight: bold;
+            pointer-events: none;
+        }
     }
 }
 
@@ -323,7 +491,8 @@ h2, h3, h4, h5, h5 {
 
     #gtfobin-table {
         width: 100%;
-        border-spacing: 0;
+        border-spacing: 0 0.4em;
+        border-collapse: separate;
 
         &, th, td {
             border: none;
@@ -331,8 +500,13 @@ h2, h3, h4, h5, h5 {
 
         thead {
             th {
-                padding: 1em;
+                padding: 0.5em 1.2em;
                 text-align: left;
+                font-family: $mono;
+                font-size: $small-font-size;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: $muted;
 
                 &:last-child {
                     width: 100%;
@@ -341,65 +515,101 @@ h2, h3, h4, h5, h5 {
         }
 
         tbody {
+            th, td {
+                background: $surface;
+                border-top: 1px solid $border;
+                border-bottom: 1px solid $border;
+                vertical-align: middle;
+            }
+
             th {
-                padding: 0 1em;
-                font-family: monospace;
+                padding: 0.6em 1.2em;
+                font-family: $mono;
                 white-space: nowrap;
-                font-weight: normal;
+                font-weight: 600;
                 text-align: left;
+                border-left: 1px solid $border;
+                border-top-left-radius: $radius-sm;
+                border-bottom-left-radius: $radius-sm;
 
                 a {
                     text-decoration: none;
+                    color: $foreground;
+
+                    &:hover {
+                        color: $accent;
+                    }
                 }
             }
 
             td {
-                padding: 0.5em 1em;
+                padding: 0.6em 1.2em;
+                border-right: 1px solid $border;
+                border-top-right-radius: $radius-sm;
+                border-bottom-right-radius: $radius-sm;
             }
 
-            tr:hover {
-                background: $lighter;
+            tr {
+                transition: transform 0.12s ease;
+
+                &:hover th,
+                &:hover td {
+                    background: $lighter;
+                    border-color: $accent;
+                }
+
+                &:hover th a {
+                    color: $accent;
+                }
             }
         }
 
         tfoot {
             text-align: center;
-            padding: 1em;
+            padding: 2em;
+            color: $muted;
+            font-family: $mono;
         }
     }
 }
 
-// function and contexts buttons used in both the table and single pages
+// function and contexts buttons used in both the table and single pages ------
 
 .tag-list {
     display: flex;
     flex-wrap: wrap;
     font-size: $small-font-size;
     list-style: none;
-    column-gap: 0.25em;
-    row-gap: 0.25em;
+    column-gap: 0.4em;
+    row-gap: 0.4em;
     padding: 0;
     margin: 0;
 
     li {
         a {
             display: inline-block;
-            padding: 0.25em 0.5em;
-            border: 1px solid $accent;
+            padding: 0.25em 0.7em;
+            border: 1px solid $border;
+            border-radius: 999px;
+            font-family: $mono;
+            transition: all 0.15s ease;
         }
 
         a:link, a:visited {
-            color: $accent;
+            color: $muted;
             text-decoration: none;
         }
 
         a:hover {
-            color: $hover;
-            border-color: $hover;
+            color: $background;
+            background: $accent-gradient;
+            border-color: transparent;
         }
 
         &.match a {
+            color: $accent;
             background: $marked;
+            border-color: $accent;
 
             &[data-matching-contexts]::after {
                 content: " (" attr(data-matching-contexts) ")";
@@ -412,7 +622,7 @@ h2, h3, h4, h5, h5 {
     }
 }
 
-// function examples
+// function examples ----------------------------------------------------------
 
 .examples {
     display: table;
@@ -427,8 +637,10 @@ h2, h3, h4, h5, h5 {
 
         &:before {
             display: table-cell;
+            font-family: $mono;
             font-size: $small-font-size;
             font-weight: bold;
+            color: $accent;
             width: 3em;
             text-align: center;
             counter-increment: item;
@@ -437,19 +649,20 @@ h2, h3, h4, h5, h5 {
     }
 }
 
-// context tabs
+// context tabs ---------------------------------------------------------------
 
 .contexts {
     display: flex;
     flex-wrap: wrap;
-    margin: 1em 0;
+    margin: 1em 0 1.5em;
 
     input[type=radio] {
         display: none;
 
         &:checked + label {
-            color: $accent;
-            background: $background;
+            color: $background;
+            background: $accent-gradient;
+            border-color: transparent;
             cursor: auto;
         }
 
@@ -459,49 +672,58 @@ h2, h3, h4, h5, h5 {
     }
 
     & > label {
+        font-family: $mono;
         font-size: $small-font-size;
-        margin-left: 0.5em;
-        padding: 0.25em 0.5em;
-        border: 1px solid $faint;
-        border-bottom: none;
+        margin-right: 0.4em;
+        padding: 0.3em 0.8em;
+        border: 1px solid $border;
+        border-radius: 999px;
         cursor: pointer;
         position: relative;
-        top: 1px;
+        color: $muted;
+        transition: all 0.15s ease;
 
         &:hover {
-            color: $hover;
+            color: $accent;
+            border-color: $accent;
         }
     }
 
     & > div {
         display: none;
         flex-basis: 100%;
-        width: 0px; // XXX avoid growing
+        width: 0px;
         order: 999;
-        padding: 0 1em;
-        border: 1px solid $faint;
+        margin-top: 0.9em;
+        padding: 0.25em 1.2em 1em;
+        border: 1px solid $border;
+        border-radius: $radius-sm;
+        background: $surface;
     }
 }
 
-// description table
+// description table ----------------------------------------------------------
 
 .description-table {
     border-collapse: collapse;
+    width: 100%;
 
     tbody {
         th {
             white-space: nowrap;
             text-align: right;
+            color: $accent;
+            font-family: $mono;
         }
 
         th, td {
-            border: 1px solid $foreground;
-            padding: 0 0.5em;
+            border: 1px solid $border;
+            padding: 0.35em 0.7em;
         }
     }
 }
 
-// other classes
+// other classes --------------------------------------------------------------
 
 .accent {
     color: $accent;
@@ -514,17 +736,24 @@ h2, h3, h4, h5, h5 {
 .logo {
     $margin: 20px;
     float: right;
-    width: 100px;
-    height: 100px;
+    width: 108px;
+    height: 108px;
     margin-left: $margin;
     margin-bottom: $margin;
     pointer-events: none;
-    background-color: $logo-backdrop;
-    border: 1px solid $logo-backdrop;
+    border-radius: $radius;
+    border: 1px solid $border;
+    background-color: #ffffff;
+    box-shadow: 0 12px 34px -14px $glow;
 }
 
 .small {
     font-size: $small-font-size;
+    color: $muted;
+}
+
+.small-link {
+    font-family: $mono;
 }
 
 .centered {
@@ -532,6 +761,6 @@ h2, h3, h4, h5, h5 {
 }
 
 svg.github-corner {
-    fill: $foreground;
+    fill: $accent;
     color: $background;
 }
