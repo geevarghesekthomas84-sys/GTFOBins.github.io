@@ -3,6 +3,7 @@ title: GTFOBins
 url: https://gtfobins.org
 
 exclude:
+  - /assets/screenshots/
   - /CNAME
   - /Dockerfile
   - /Gemfile*
