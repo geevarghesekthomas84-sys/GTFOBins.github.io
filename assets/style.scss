@@ -113,6 +113,49 @@ $layout-break: "(min-width: #{$column-width + $grace-space})";
     .github-corner {
         display: none;
     }
+
+    h1 {
+        font-size: 1.55rem;
+    }
+
+    pre code {
+        font-size: 12px;
+    }
+
+    #gtfobin-table tbody th,
+    #gtfobin-table tbody td {
+        padding: 0.5em 0.7em;
+    }
+}
+
+// respect users who prefer less motion
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+// on touch devices there is no hover, so keep affordances visible
+@media (hover: none) {
+    pre button {
+        opacity: 1;
+    }
+}
+
+// visible keyboard focus for every interactive element
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
 // common tags ----------------------------------------------------------------
@@ -656,14 +699,24 @@ h2.function-name {
     flex-wrap: wrap;
     margin: 1em 0 1.5em;
 
+    // keep the radios out of view but still keyboard-focusable
     input[type=radio] {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        margin: 0;
 
         &:checked + label {
             color: $background;
             background: $accent-gradient;
             border-color: transparent;
             cursor: auto;
+        }
+
+        &:focus-visible + label {
+            outline: 2px solid $accent;
+            outline-offset: 2px;
         }
 
         &:checked + label + div {
