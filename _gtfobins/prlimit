@@ -1,0 +1,15 @@
+---
+functions:
+  shell:
+  - code: |-
+      prlimit /bin/sh
+    comment: |-
+      `prlimit` executes the given command (here `/bin/sh`) after optionally adjusting its resource limits, inheriting the privileges it was launched with.
+    contexts:
+      sudo:
+      suid:
+        code: |-
+          prlimit /bin/sh -p
+        shell: false
+      unprivileged:
+...
