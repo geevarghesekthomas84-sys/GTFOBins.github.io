@@ -3,6 +3,16 @@ functions:
   file-read:
   - code: |-
       sed '' /path/to/input-file
+    comment: |-
+      The empty script makes no changes, so every line of the file is printed verbatim on standard output, just like `cat`.
+    contexts:
+      sudo:
+      suid:
+      unprivileged:
+  - code: |-
+      sed -n p /path/to/input-file
+    comment: |-
+      Auto-printing is disabled with `-n` and the explicit `p` command prints each line, which is handy when the invocation forces extra arguments that could be interpreted as a script.
     contexts:
       sudo:
       suid:
@@ -10,6 +20,8 @@ functions:
   file-write:
   - code: |-
       sed -n '1s/.*/DATA/w /path/to/output-file' /etc/hosts
+    comment: |-
+      Auto-printing is disabled with `-n` and the first line of the dummy input file (`/etc/hosts`) is replaced with the desired data, then the `w` command writes the resulting line to the output file.
     contexts:
       sudo:
       suid:

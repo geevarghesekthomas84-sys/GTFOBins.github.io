@@ -5,6 +5,8 @@ functions:
   file-read:
   - code: |-
       bzip2 -c /path/to/input-file | bzip2 -d
+    comment: |-
+      The file is compressed then decompressed, returning the original content on standard output even when the caller cannot read it directly.
     contexts:
       sudo:
       suid:

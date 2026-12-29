@@ -3,6 +3,8 @@ functions:
   file-read:
   - code: |-
       dd if=/path/to/input-file
+    comment: |-
+      The file is read by `dd` and its content is sent to standard output, so a readable copy is obtained even when the invoking user could not open it directly.
     contexts:
       sudo:
       suid:
@@ -10,6 +12,8 @@ functions:
   file-write:
   - code: |-
       echo DATA | dd of=/path/to/output-file
+    comment: |-
+      Data from standard input is written to the output file by `dd`, so the write happens with its privileges. Append instead of truncating with `oflag=append conv=notrunc`.
     contexts:
       sudo:
       suid:

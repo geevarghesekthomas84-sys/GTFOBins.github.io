@@ -1,0 +1,16 @@
+---
+functions:
+  shell:
+  - code: |-
+      setsid /bin/sh
+    comment: |-
+      `setsid` runs the given command in a new session, so the resulting shell has no controlling terminal.
+    contexts:
+      sudo:
+      suid:
+        code: |-
+          setsid /bin/sh -p
+        shell: false
+      unprivileged:
+    tty: false
+...

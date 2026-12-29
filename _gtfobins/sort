@@ -4,6 +4,8 @@ functions:
   - binary: false
     code: |-
       sort -m /path/to/input-file
+    comment: |-
+      Merging a single input simply prints it, so the file is read with the privileges of `sort`.
     contexts:
       sudo:
       suid:
@@ -12,6 +14,8 @@ functions:
   - binary: false
     code: |-
       echo DATA | sort -m -o /path/to/output-file
+    comment: |-
+      `-o` makes `sort` write its output directly to the given path, so the write is performed with its privileges.
     contexts:
       sudo:
       suid:

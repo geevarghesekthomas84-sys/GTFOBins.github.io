@@ -3,6 +3,8 @@ functions:
   shell:
   - code: |-
       nice /bin/sh
+    comment: |-
+      `nice` adjusts the scheduling priority and then execs the given program directly, inheriting its privileges.
     contexts:
       sudo:
       suid:

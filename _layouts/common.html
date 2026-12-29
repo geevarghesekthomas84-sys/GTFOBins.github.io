@@ -30,7 +30,7 @@
                 || 'dark';
 
             addEventListener('load', () => {
-                document.getElementById('theme-switcher').addEventListener('click', (event) => {
+                const toggleTheme = () => {
                     let theme;
                     switch (document.documentElement.dataset.theme) {
                         case 'dark': theme = 'light'; break;
@@ -40,6 +40,16 @@
 
                     document.documentElement.dataset.theme = theme;
                     localStorage.setItem('theme', theme);
+                };
+
+                const switcher = document.getElementById('theme-switcher');
+                switcher.addEventListener('click', toggleTheme);
+                switcher.addEventListener('keydown', (event) => {
+                    // activate with Enter or Space, like a native button
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        toggleTheme();
+                    }
                 });
             });
         </script>
