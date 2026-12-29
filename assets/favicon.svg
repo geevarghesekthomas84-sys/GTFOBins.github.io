@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Prybar logo">
+  <defs>
+    <linearGradient id="prybar-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff3d54"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+  </defs>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="16" fill="#0d0d12" stroke="url(#prybar-g)" stroke-width="3"/>
+  <path d="M19 21 L30 32 L19 43" fill="none" stroke="url(#prybar-g)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="38" width="13" height="5.5" rx="2.75" fill="url(#prybar-g)"/>
+</svg>

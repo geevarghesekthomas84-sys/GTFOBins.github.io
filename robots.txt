@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prybar.itgg.space/sitemap.xml

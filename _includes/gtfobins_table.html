@@ -23,7 +23,11 @@
 
     <fieldset>
         <legend>Filter</legend>
-        <input type="text" spellcheck="false" placeholder="Search among {{ site.gtfobins | size }} executables: [<name>]/[<function>]/[<context>]"/>
+        <div class="filter-field">
+            <span class="prompt" aria-hidden="true">&#10095;</span>
+            <label class="sr-only" for="prybar-search">Search executables</label>
+            <input id="prybar-search" type="text" spellcheck="false" autocomplete="off" placeholder="Search {{ site.gtfobins | size }} executables — [name]/[function]/[context]"/>
+        </div>
     </fieldset>
 </div>
 
