@@ -4,6 +4,8 @@ functions:
   - code: |-
       zip /path/to/temp-file /path/to/input-file
       unzip -p /path/to/temp-file
+    comment: |-
+      The target file is archived with the privileges of `zip`, then `unzip -p` prints it to standard output, bypassing a read permission the caller lacks.
     contexts:
       sudo:
       suid:

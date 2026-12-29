@@ -3,6 +3,8 @@ functions:
   file-read:
   - code: |-
       xz -c /path/to/input-file | xz -d
+    comment: |-
+      The file is compressed then decompressed, returning the original content on standard output even when the caller cannot read it directly.
     contexts:
       sudo:
       suid:

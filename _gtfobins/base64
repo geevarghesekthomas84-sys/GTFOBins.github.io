@@ -3,6 +3,8 @@ functions:
   file-read:
   - code: |-
       base64 /path/to/input-file | base64 --decode
+    comment: |-
+      The file is base64-encoded with the privileges of `base64`, then decoded back to its original content on standard output, bypassing a read permission the caller lacks.
     contexts:
       sudo:
       suid:

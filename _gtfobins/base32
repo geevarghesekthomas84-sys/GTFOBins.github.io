@@ -3,6 +3,8 @@ functions:
   file-read:
   - code: |-
       base32 /path/to/input-file | base32 --decode
+    comment: |-
+      The file is base32-encoded with the privileges of `base32`, then decoded back to its original content on standard output, bypassing a read permission the caller lacks.
     contexts:
       sudo:
       suid:

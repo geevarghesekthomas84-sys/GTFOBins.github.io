@@ -4,6 +4,8 @@ functions:
   - binary: false
     code: |-
       cut -d '' -f1 /path/to/input-file
+    comment: |-
+      `cut` reads the file and prints the selected field; with an empty delimiter each whole line is a single field, so the file is returned verbatim with the privileges of `cut`.
     contexts:
       sudo:
       suid:

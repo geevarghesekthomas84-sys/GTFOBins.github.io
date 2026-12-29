@@ -3,6 +3,8 @@ functions:
   shell:
   - code: |-
       env /bin/sh
+    comment: |-
+      `env` executes the given program (here a shell) in a modified environment, so the program runs with the privileges `env` was granted.
     contexts:
       sudo:
       suid:

@@ -3,6 +3,8 @@ functions:
   file-read:
   - code: |-
       tail -c+0 /path/to/input-file
+    comment: |-
+      `-c+0` prints the file starting at the first byte, i.e. its entire content, read with the privileges of `tail`.
     contexts:
       sudo:
       suid:

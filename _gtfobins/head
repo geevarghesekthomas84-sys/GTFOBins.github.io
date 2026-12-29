@@ -3,6 +3,8 @@ functions:
   file-read:
   - code: |-
       head -c-0 /path/to/input-file
+    comment: |-
+      `-c-0` prints everything except the last 0 bytes, i.e. the whole file, read with the privileges of `head`.
     contexts:
       sudo:
       suid:
