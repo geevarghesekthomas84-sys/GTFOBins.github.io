@@ -5,6 +5,13 @@ description: Get involved in GTFOBins.
 permalink: /contributing/
 ---
 
+> **Fork note.** This is an extended fork of [GTFOBins](https://github.com/GTFOBins/GTFOBins.github.io).
+> The one rule for additions here: **every technique must be real and tested** against the
+> actual binary before it is committed — fabricated or unverified entries are rejected.
+> Before opening a PR, run `make vet` (schema lint) and, ideally, `make format`; both are
+> what CI enforces. To contribute upstream instead, send your entry to the
+> [original project](https://github.com/GTFOBins/GTFOBins.github.io).
+
 ## File format
 
 Feel free to use any file in the [`_gtfobins/`] folder as an example.
