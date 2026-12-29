@@ -4,7 +4,7 @@ functions:
   - code: |-
       echo DATA | tee /path/to/output-file
     comment: |-
-      Use `-a` to append data to exising files.
+      The data piped on standard input is written to the file by `tee` itself, so with `sudo` or the SUID bit it lands with elevated privileges. Use `-a` to append to existing files instead of overwriting them.
     contexts:
       sudo:
       suid:
