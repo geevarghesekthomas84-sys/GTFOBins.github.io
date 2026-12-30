@@ -1,36 +1,46 @@
 ---
 layout: page
-title: GTFOBins
-description: GTFOBins is a curated list of Unix-like executables that can be used to bypass local security restrictions in misconfigured systems.
+title: Prybar
+home: true
+description: Prybar is a curated arsenal of Unix-like executables that can be abused to bypass local security restrictions in misconfigured systems.
 ---
 
-![GTFOBins logo]({{ '/assets/logo.png' | relative_url }}){:.logo}
+<section class="hero" markdown="1">
 
-{{ page.description }}
+# Pry open misconfigured Unix systems
+{:.hero-title}
 
-The project [collects]({{ '/scope/' | relative_url }}) legitimate functions of Unix-like executables that can be abused to ~~get the f**k~~ break out restricted shells, escalate or maintain elevated privileges, transfer files, spawn bind and reverse shells, and facilitate other post-exploitation tasks.
+**Prybar** is a curated arsenal of Unix-like executables that can be abused to **bypass local security restrictions in misconfigured systems** — the legitimate features of everyday binaries that, under a loose `sudo` rule, a stray SUID bit, or an over-granted Linux capability, hand you a shell, read or write protected files, or escalate privileges.
+{:.hero-lead}
 
-GTFOBins is a joint effort by [Emilio Pinna][norbemi] and [Andrea Cardaci][cyrus_and], and many other [contributors][]. Everyone can [get involved]({{ '/contributing/' | relative_url }}) by providing additional entries and techniques!
+Search **{{ site.gtfobins | size }}** executables below, or filter by function and context.
+{:.hero-sub}
 
-If you are looking for Windows binaries you should visit [LOLBAS][].
+<div class="hero-actions" markdown="1">
+[Browse the arsenal](#search-toolbox){:.btn .btn-primary}
+[How it works]({{ '/scope/' | relative_url }}){:.btn .btn-ghost}
+</div>
 
-> Please note that this is **not** a list of exploits, and the programs listed here are not vulnerable per se, rather, GTFOBins is a compendium about how to live off the land when you only have certain executables available.
+</section>
 
-[GitHub][]
-|
+<aside class="notice" markdown="1">
+**This is not a list of exploits.** The programs here are not vulnerable in themselves. Prybar is a *living-off-the-land* reference — just as useful for **hardening and defense** (knowing what to keep out of `sudoers` or off a SUID bit) as for authorized penetration testing and CTFs.
+</aside>
+
+<nav class="quicklinks" aria-label="Project resources" markdown="1">
+[GitHub]({{ site.repo }})
+·
 [Get involved]({{ '/contributing/' | relative_url }})
-|
-[Contributors][contributors]
-|
+·
+[Scope]({{ '/scope/' | relative_url }})
+·
 [JSON API]({{ '/api.json' | relative_url }})
-|
+·
 [MITRE ATT&CK® Navigator](https://mitre-attack.github.io/attack-navigator/#layerURL={{ '/mitre.json' | absolute_url }})
-{:.centered}
-
-[contributors]: https://github.com/GTFOBins/GTFOBins.github.io/graphs/contributors
-[norbemi]: https://x.com/norbemi
-[cyrus_and]: https://x.com/cyrus_and
-[LOLBAS]: https://lolbas-project.github.io/
-[GitHub]: https://github.com/GTFOBins/GTFOBins.github.io
+</nav>
 
 <div>{%- include gtfobins_table.html -%}</div>
+
+<p class="credit small" markdown="1">
+Prybar is an extended fork of [{{ site.upstream_name }}]({{ site.upstream_repo }}), created by [Emilio Pinna](https://x.com/norbemi), [Andrea Cardaci](https://x.com/cyrus_and) and [many contributors]({{ site.upstream_repo }}/graphs/contributors), released under the GNU GPL v3. Looking for Windows binaries? See [LOLBAS](https://lolbas-project.github.io/).
+</p>

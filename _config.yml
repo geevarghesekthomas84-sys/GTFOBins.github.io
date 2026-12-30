@@ -1,6 +1,25 @@
-title: GTFOBins
+title: Prybar
+tagline: The Unix living-off-the-land arsenal
+description: >-
+  Prybar is a curated arsenal of Unix-like executables that can be abused to
+  bypass local security restrictions in misconfigured systems — break out of
+  restricted shells, escalate privileges, read or write protected files, and run
+  post-exploitation tasks. A reference for penetration testers, CTF players and
+  defenders hardening sudo, SUID and Linux capabilities.
 
-url: https://gtfobins.org
+url: https://prybar.itgg.space
+
+author: Prybar
+lang: en
+
+# upstream project this is based on
+upstream_name: GTFOBins
+upstream_repo: https://github.com/GTFOBins/GTFOBins.github.io
+repo: https://github.com/geevarghesekthomas84-sys/GTFOBins.github.io
+repo_branch: master
+
+plugins:
+  - jekyll-sitemap
 
 exclude:
   - /assets/screenshots/

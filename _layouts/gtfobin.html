@@ -11,6 +11,8 @@ layout: common
 {%- capture gtfobin_name -%}{%- include get_gtfobin_name.html path=original_gtfobin.path -%}{%- endcapture -%}
 {%- include page_title.html title=gtfobin_name -%}
 
+<article class="entry">
+
 {%- comment -%} resolve the alias {%- endcomment -%}
 {%- if original_gtfobin.alias -%}
     {%- include get_gtfobin.html name=original_gtfobin.alias -%}
@@ -235,8 +237,10 @@ layout: common
 {%- endfor -%}
 
 {%- comment -%} footer with some GitHub links about this executable {%- endcomment -%}
-<p class="small centered">
-  <a class="small-link" href="https://github.com/GTFOBins/GTFOBins.github.io/blob/master/_gtfobins/{{ gtfobin_name }}">Source</a>
-  |
-  <a class="small-link" href="https://github.com/GTFOBins/GTFOBins.github.io/commits/master/_gtfobins/{{ gtfobin_name }}">History</a>
+<p class="small centered entry-foot">
+  <a class="small-link" href="{{ site.repo }}/blob/{{ site.repo_branch }}/_gtfobins/{{ gtfobin_name }}" rel="noopener">View source</a>
+  <span aria-hidden="true">·</span>
+  <a class="small-link" href="{{ site.repo }}/commits/{{ site.repo_branch }}/_gtfobins/{{ gtfobin_name }}" rel="noopener">History</a>
 </p>
+
+</article>

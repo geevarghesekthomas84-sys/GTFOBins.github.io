@@ -2,465 +2,455 @@
 ---
 
 // ===========================================================================
-// GTFOBins — bold redesign
-// Terminal-inspired, high-contrast theme with gradient accents, elevated
-// panels and glowing interactions. Dark and light modes share one palette.
-// All original class hooks and JS behaviour are preserved.
+// Prybar — visual identity
+// A terminal-inspired security-research theme: deep slate surfaces, a
+// red→amber accent, elevated cards, trustworthy cues and strong hierarchy.
+// Dark and light modes share one palette via CSS custom properties.
 // ===========================================================================
 
 :root[data-theme=dark] {
-    --foreground: #e9e9ee;
-    --muted: #9a9aa7;
-    --background: #0a0a0d;
-    --surface: #141419;
-    --surface-2: #1c1c23;
-    --border: #2a2a34;
-    --faint: #5a5a66;
-    --lighter: #17171d;
-    --marked: rgba(255, 61, 84, 0.18);
+    --bg: #0a0b0f;
+    --surface: #12141a;
+    --surface-2: #171a21;
+    --surface-3: #1e222b;
+    --border: #262b36;
+    --border-strong: #333a47;
+    --fg: #e8ebf0;
+    --muted: #9aa3b2;
+    --faint: #5b6473;
     --accent: #ff3d54;
     --accent-2: #ff8a3d;
+    --accent-weak: rgba(255, 61, 84, 0.14);
     --hover: #ff6b7e;
-    --glow: rgba(255, 61, 84, 0.35);
-    --code-fg: #ff9fab;
-    --shadow: rgba(0, 0, 0, 0.55);
+    --glow: rgba(255, 61, 84, 0.30);
+    --code-fg: #ffb0b9;
+    --ok: #37d39b;
+    --header-bg: rgba(10, 11, 15, 0.72);
+    --shadow: rgba(0, 0, 0, 0.5);
     color-scheme: dark;
 }
 
 :root[data-theme=light] {
-    --foreground: #16161c;
-    --muted: #5b5b67;
-    --background: #f6f6f8;
+    --bg: #f7f8fa;
     --surface: #ffffff;
-    --surface-2: #fafafc;
-    --border: #e3e3ea;
-    --faint: #a6a6b2;
-    --lighter: #fff2f3;
-    --marked: rgba(214, 0, 35, 0.12);
+    --surface-2: #f3f5f8;
+    --surface-3: #eceff4;
+    --border: #e3e7ee;
+    --border-strong: #d2d8e2;
+    --fg: #11141a;
+    --muted: #5a6474;
+    --faint: #98a1b2;
     --accent: #d60023;
     --accent-2: #ff5a1f;
+    --accent-weak: rgba(214, 0, 35, 0.10);
     --hover: #ff2d4d;
-    --glow: rgba(214, 0, 35, 0.22);
+    --glow: rgba(214, 0, 35, 0.16);
     --code-fg: #c01027;
-    --shadow: rgba(20, 20, 40, 0.12);
+    --ok: #0f9d66;
+    --header-bg: rgba(255, 255, 255, 0.78);
+    --shadow: rgba(20, 24, 40, 0.12);
     color-scheme: light;
 }
 
-:root[data-theme=dark] {
-    .light-theme {
-        display: none;
-    }
-}
-
-:root[data-theme=light] {
-    .dark-theme {
-        display: none;
-    }
-}
-
-$foreground: var(--foreground);
-$muted: var(--muted);
-$background: var(--background);
-$surface: var(--surface);
-$surface-2: var(--surface-2);
-$border: var(--border);
-$faint: var(--faint);
-$lighter: var(--lighter);
-$marked: var(--marked);
-$accent: var(--accent);
-$accent-2: var(--accent-2);
-$hover: var(--hover);
-$glow: var(--glow);
-$code-fg: var(--code-fg);
-$shadow: var(--shadow);
+:root[data-theme=dark] .light-theme { display: none; }
+:root[data-theme=light] .dark-theme { display: none; }
 
 $accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
-
-$default-font-size: 16px;
-$code-font-size: 13px;
-$small-font-size: 14px;
-
 $mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
-$sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-$radius: 12px;
-$radius-sm: 8px;
+$maxw: 980px;
+$radius: 14px;
+$radius-sm: 10px;
+$radius-xs: 7px;
 
-// layout ---------------------------------------------------------------------
+// --- base ------------------------------------------------------------------
 
-$column-width: 820px;
-$grace-space: 220px;
-$layout-break: "(min-width: #{$column-width + $grace-space})";
-
-@media #{$layout-break} {
-    body {
-        width: $column-width;
-        margin-left: auto;
-        margin-right: auto;
-        margin-top: 48px;
-    }
-
-    p {
-        text-align: justify;
-    }
-}
-
-@media not all and #{$layout-break} {
-    body {
-        margin: 20px;
-    }
-
-    .github-corner {
-        display: none;
-    }
-
-    h1 {
-        font-size: 1.55rem;
-    }
-
-    pre code {
-        font-size: 12px;
-    }
-
-    #gtfobin-table tbody th,
-    #gtfobin-table tbody td {
-        padding: 0.5em 0.7em;
-    }
-}
-
-// respect users who prefer less motion
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-    }
-}
-
-// on touch devices there is no hover, so keep affordances visible
-@media (hover: none) {
-    pre button {
-        opacity: 1;
-    }
-}
-
-// visible keyboard focus for every interactive element
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-summary:focus-visible,
-[tabindex]:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 4px;
-}
-
-// common tags ----------------------------------------------------------------
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
+    margin: 0;
     font-family: $sans;
-    font-size: $default-font-size;
-    color: $foreground;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg);
     background:
-        radial-gradient(1200px 600px at 110% -10%, $glow, transparent 60%),
-        var(--background);
+        radial-gradient(1100px 520px at 100% -8%, var(--glow), transparent 55%),
+        var(--bg);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 60px;
+    text-rendering: optimizeLegibility;
 }
+
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color .15s ease;
+    &:hover { color: var(--hover); }
+}
+
+p { margin: 0 0 1rem; }
+img { max-width: 100%; height: auto; }
 
 code {
     font-family: $mono;
-    font-size: $code-font-size;
-    padding: 0.15em 0.4em;
-    border-radius: 0.35em;
-    color: $code-fg;
-    background: $lighter;
-    border: 1px solid $border;
+    font-size: .86em;
+    padding: .15em .4em;
+    border-radius: .35em;
+    color: var(--code-fg);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    word-break: break-word;
 }
 
 pre {
-    background: $surface-2;
-    font-size: $code-font-size;
-    margin: 1rem 0;
     position: relative;
-    overflow: hidden;
-    border: 1px solid $border;
+    margin: 1rem 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: $radius-sm;
-    box-shadow: 0 6px 20px -12px $shadow;
+    overflow: hidden;
+    box-shadow: 0 6px 22px -14px var(--shadow);
 
-    // little "terminal window" accent bar
     &::before {
         content: "";
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
+        inset: 0 0 auto 0;
         height: 3px;
         background: $accent-gradient;
-        opacity: 0.9;
     }
 
     code {
         display: block;
+        padding: 1.05em 1.2em;
         border: none;
         border-radius: 0;
-        padding: 1.1em 1.2em;
-        width: 100%;
-        box-sizing: border-box;
-        overflow-x: auto;
-        color: $foreground;
         background: transparent;
+        color: var(--fg);
+        font-size: 13px;
+        line-height: 1.55;
+        overflow-x: auto;
     }
 
-    button {
+    .copy-btn {
         position: absolute;
         top: 3px;
         right: 0;
-        cursor: pointer;
-        outline: none;
-        padding: 0.3em 0.7em;
+        padding: .3em .7em;
         border: none;
-        border-left: 1px solid $border;
-        border-bottom: 1px solid $border;
+        border-left: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
         border-bottom-left-radius: $radius-sm;
         font-family: $mono;
         font-size: 11px;
-        letter-spacing: 0.04em;
+        letter-spacing: .04em;
         text-transform: uppercase;
-        color: $accent;
-        background-color: $surface;
+        color: var(--accent);
+        background: var(--surface);
+        cursor: pointer;
         opacity: 0;
-        transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        transition: opacity .15s ease, color .15s ease, background .15s ease;
 
-        &:hover {
-            color: $background;
-            background: $accent-gradient;
-        }
-
-        &:active {
-            transform: translateY(1px);
-        }
+        &:hover { color: #fff; background: $accent-gradient; }
+        &:active { transform: translateY(1px); }
     }
-
-    &:hover button {
-        opacity: 1;
-    }
-}
-
-dt {
-    font-weight: bold;
+    &:hover .copy-btn, &:focus-within .copy-btn { opacity: 1; }
 }
 
 blockquote {
-    margin: 1em 0;
-
-    p {
-        padding: 1em 1.2em;
-        margin: 0;
-        background: $surface;
-        border-left: 3px solid $accent;
-        border-radius: 0 $radius-sm $radius-sm 0;
-    }
+    margin: 1.2em 0;
+    padding: .2em 1.2em;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 $radius-sm $radius-sm 0;
+    color: var(--muted);
 }
 
-hr {
-    border: none;
-    height: 1px;
-    background: $border;
-    margin: 2em 0;
-}
+hr { border: none; height: 1px; background: var(--border); margin: 2em 0; }
+dt { font-weight: 700; }
+::selection { background: var(--accent); color: #fff; }
 
-a {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
-    transition: color 0.15s ease;
+// --- skip link -------------------------------------------------------------
 
-    &:link, &:visited {
-        color: $accent;
-    }
-
-    &:hover {
-        color: $hover;
-
-        & > *:not(svg) {
-            color: $hover;
-        }
-    }
-}
-
-p {
-    line-height: 1.5;
-    color: $foreground;
-}
-
-fieldset {
-    border: 1px solid $border;
-    border-radius: $radius-sm;
-    position: relative;
-    margin: 1em 0;
-    padding: 0.25em 1em;
-    min-width: 0;
-    background: $surface;
-
-    legend {
-        color: $accent;
-        font-family: $mono;
-        font-size: $small-font-size;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        padding: 0 0.5em;
-        position: absolute;
-        background-color: $background;
-        top: -0.5lh;
-    }
-}
-
-::selection {
-    background-color: $accent;
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 100;
+    padding: .6em 1em;
+    background: var(--accent);
     color: #fff;
+    border-radius: 0 0 $radius-sm 0;
+    &:focus { left: 0; }
 }
 
-// page title -----------------------------------------------------------------
+// --- header / nav ----------------------------------------------------------
 
-h1 {
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     display: flex;
-    column-gap: 0.75rem;
-    row-gap: 0.75rem;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    font-family: $mono;
-    font-size: 2rem;
-    letter-spacing: -0.01em;
-    padding-bottom: 0.6rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid $border;
+    gap: 1rem;
+    padding: .7rem clamp(1rem, 4vw, 2rem);
+    background: var(--header-bg);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--border);
+}
 
-    .accent {
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    text-decoration: none;
+    color: var(--fg);
+    font-family: $mono;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -.01em;
+
+    .brand-mark { display: block; filter: drop-shadow(0 2px 10px var(--glow)); }
+    .brand-accent {
         background: $accent-gradient;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
-        text-shadow: 0 0 24px $glow;
     }
+    &:hover { color: var(--fg); }
+}
 
-    a:link, a:visited {
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+
+    a {
+        padding: .4rem .7rem;
+        border-radius: $radius-xs;
+        color: var(--muted);
         text-decoration: none;
-        color: $muted;
+        font-size: .92rem;
+        font-weight: 500;
+        transition: color .15s ease, background .15s ease;
+        &:hover { color: var(--fg); background: var(--surface-2); }
     }
 
-    .buttons {
-        display: flex;
-        column-gap: 0.75rem;
-        row-gap: 0.5rem;
-        flex-wrap: wrap;
+    #theme-switcher {
+        display: inline-flex;
         align-items: center;
-
-        a.github-button {
-            visibility: hidden;
-        }
-
-        span {
-            display: flex;
-        }
-
-        #theme-switcher {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            border: 1px solid $border;
-            border-radius: 50%;
-            background: $surface;
-            cursor: pointer;
-            user-select: none;
-            color: $foreground;
-            transition: color 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
-
-            &:hover {
-                color: $accent;
-                border-color: $accent;
-                transform: rotate(25deg);
-            }
-        }
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        margin-left: .25rem;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--fg);
+        cursor: pointer;
+        transition: color .15s ease, border-color .15s ease, transform .25s ease;
+        &:hover { color: var(--accent); border-color: var(--accent); transform: rotate(18deg); }
     }
 }
 
-// permalink on headings ------------------------------------------------------
+// --- main layout -----------------------------------------------------------
+
+#main {
+    max-width: $maxw;
+    margin: 0 auto;
+    padding: clamp(1.4rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem;
+}
+
+p { line-height: 1.6; }
+
+// --- hero ------------------------------------------------------------------
+
+.hero {
+    margin: clamp(1rem, 4vw, 2.5rem) 0 2rem;
+
+    .hero-title {
+        font-family: $mono;
+        font-size: clamp(1.9rem, 5.2vw, 3.1rem);
+        line-height: 1.08;
+        letter-spacing: -.02em;
+        margin: 0 0 1rem;
+        background: linear-gradient(180deg, var(--fg), var(--muted));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+        font-size: clamp(1.02rem, 2.4vw, 1.2rem);
+        color: var(--fg);
+        max-width: 68ch;
+        margin: 0 0 .9rem;
+    }
+    .hero-sub { color: var(--muted); margin: 0 0 1.4rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+}
+
+// --- buttons ---------------------------------------------------------------
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .62rem 1.1rem;
+    border-radius: $radius-sm;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    &:active { transform: translateY(1px); }
+}
+.btn-primary {
+    color: #fff;
+    background: $accent-gradient;
+    box-shadow: 0 10px 26px -12px var(--glow);
+    &:hover { color: #fff; box-shadow: 0 14px 30px -10px var(--glow); }
+}
+.btn-ghost {
+    color: var(--fg);
+    border-color: var(--border-strong);
+    background: var(--surface);
+    &:hover { color: var(--fg); border-color: var(--accent); }
+}
+
+// --- notice / quicklinks ---------------------------------------------------
+
+.notice {
+    margin: 1.6rem 0;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: $radius-sm;
+    background: var(--surface);
+    color: var(--muted);
+    p { margin: 0; }
+    strong { color: var(--fg); }
+}
+
+.quicklinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .75rem;
+    align-items: center;
+    margin: 1.4rem 0 .5rem;
+    font-size: .92rem;
+    color: var(--faint);
+    a { font-weight: 500; }
+}
+
+.credit {
+    margin-top: 2.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+// --- page head / breadcrumb ------------------------------------------------
+
+.page-head {
+    margin: 0 0 1.4rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+.breadcrumb {
+    font-family: $mono;
+    font-size: .9rem;
+    color: var(--faint);
+    margin-bottom: .3rem;
+    a { color: var(--muted); text-decoration: none; &:hover { color: var(--accent); } }
+    span { margin: 0 .35rem; }
+}
+.page-title {
+    font-family: $mono;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    letter-spacing: -.01em;
+    margin: 0;
+}
+
+// --- section headings + permalinks -----------------------------------------
 
 h2, h3, h4, h5 {
     font-family: $mono;
-    scroll-margin-top: 1rem;
+    scroll-margin-top: 5rem;
+    line-height: 1.25;
 
     .permalink {
         margin-left: 8px;
         text-decoration: none;
         visibility: hidden;
-        color: $faint;
-
-        &::before {
-            content: "#";
-        }
+        color: var(--faint);
+        &::before { content: "#"; }
     }
-
-    &:target {
-        border-left: 4px solid $accent;
-        padding-left: 10px;
-    }
-
-    &:hover {
-        .permalink {
-            visibility: visible;
-        }
-    }
+    &:target { scroll-margin-top: 5rem; }
+    &:hover .permalink { visibility: visible; }
 }
 
 h2.function-name {
     display: inline-block;
-    margin-top: 2rem;
-    padding: 0.2em 0.6em;
+    margin: 2.2rem 0 .4rem;
+    padding: .25em .7em;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
     border-radius: $radius-sm;
-    background: $surface;
-    border: 1px solid $border;
-    border-left: 4px solid $accent;
-    font-size: 1.25rem;
+    background: var(--surface);
+    font-size: 1.2rem;
+    &:target { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
-// list and search ------------------------------------------------------------
+// --- fieldset (comments / remarks / versions) ------------------------------
+
+fieldset {
+    position: relative;
+    margin: 1em 0;
+    padding: .35em 1em;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: $radius-sm;
+    background: var(--surface);
+
+    legend {
+        position: absolute;
+        top: -0.62lh;
+        padding: 0 .5em;
+        color: var(--accent);
+        background: var(--bg);
+        font-family: $mono;
+        font-size: .82rem;
+        font-weight: 600;
+        letter-spacing: .02em;
+    }
+    p:last-child { margin-bottom: .4em; }
+}
+
+// --- search toolbox --------------------------------------------------------
 
 #search-toolbox {
-    padding-top: 1px;
-    margin-top: 40px;
-    margin-bottom: 28px;
-    position: relative;
+    margin: 2rem 0 1.6rem;
+    scroll-margin-top: 5rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75em;
+    gap: .8rem;
 
     fieldset {
         padding: 1em;
-        border-color: $border;
-        background: $surface;
+        legend { color: var(--fg); font-size: .9rem; }
 
-        legend {
-            color: $foreground;
-            font-size: initial;
-            font-weight: bold;
-        }
-
-        // the main filter box gets the spotlight
         &:last-child {
-            border-color: $accent;
-            box-shadow: 0 0 0 1px $accent, 0 10px 30px -18px $glow;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent), 0 14px 34px -20px var(--glow);
         }
     }
 
@@ -468,204 +458,126 @@ h2.function-name {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 0.4em;
+        gap: .4em;
+    }
 
-        a {
-            background: $surface-2;
-            font-size: initial;
-            border-radius: 999px;
-
-            &:hover:before {
-                content: attr(data-title);
-                font-size: $small-font-size;
-                text-align: center;
-                display: block;
-                position: absolute;
-                left: 10%;
-                right: 10%;
-                margin-top: 2rem;
-                padding: 1em;
-                color: $background;
-                background: $foreground;
-                border-radius: $radius-sm;
-                box-shadow: 0 12px 30px -10px $shadow;
-                pointer-events: none;
-                z-index: 1;
-            }
-        }
+    .filter-field { position: relative; }
+    .filter-field .prompt {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--accent);
+        font-family: $mono;
+        font-weight: 700;
+        pointer-events: none;
     }
 
     input {
-        margin: -1rem;
-        padding: 1rem 1rem 1rem 2.4rem;
-        background:
-            no-repeat 0.9rem center / 1rem content-box
-            transparent;
-        width: calc(100% + 2rem - 1.4rem);
-        color: $foreground;
+        width: 100%;
+        padding: .95rem 1rem .95rem 2.5rem;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--fg);
         font-family: $mono;
         font-size: 1rem;
-        box-sizing: border-box;
-        outline: none;
-        border: none;
-
-        &::placeholder {
-            color: $faint;
-        }
-    }
-
-    // terminal-style prompt marker before the input
-    fieldset:last-child {
-        &::after {
-            content: "\276F"; // heavy right angle
-            position: absolute;
-            left: 1.9rem;
-            bottom: 1.05rem;
-            color: $accent;
-            font-family: $mono;
-            font-weight: bold;
-            pointer-events: none;
-        }
+        &::placeholder { color: var(--faint); }
     }
 }
 
+// --- the big table ---------------------------------------------------------
+
 #gtfobin-table-wrapper {
-    min-height: 100vh;
+    min-height: 60vh;
 
     #gtfobin-table {
         width: 100%;
-        border-spacing: 0 0.4em;
+        border-spacing: 0 .45em;
         border-collapse: separate;
 
-        &, th, td {
-            border: none;
-        }
+        &, th, td { border: none; }
 
-        thead {
-            th {
-                padding: 0.5em 1.2em;
-                text-align: left;
-                font-family: $mono;
-                font-size: $small-font-size;
-                text-transform: uppercase;
-                letter-spacing: 0.08em;
-                color: $muted;
-
-                &:last-child {
-                    width: 100%;
-                }
-            }
+        thead th {
+            padding: .4em 1.1em;
+            text-align: left;
+            font-family: $mono;
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--muted);
+            &:last-child { width: 100%; }
         }
 
         tbody {
             th, td {
-                background: $surface;
-                border-top: 1px solid $border;
-                border-bottom: 1px solid $border;
+                background: var(--surface);
+                border-top: 1px solid var(--border);
+                border-bottom: 1px solid var(--border);
                 vertical-align: middle;
             }
-
             th {
-                padding: 0.6em 1.2em;
+                padding: .6em 1.1em;
                 font-family: $mono;
-                white-space: nowrap;
                 font-weight: 600;
+                white-space: nowrap;
                 text-align: left;
-                border-left: 1px solid $border;
-                border-top-left-radius: $radius-sm;
-                border-bottom-left-radius: $radius-sm;
-
-                a {
-                    text-decoration: none;
-                    color: $foreground;
-
-                    &:hover {
-                        color: $accent;
-                    }
-                }
+                border-left: 1px solid var(--border);
+                border-radius: $radius-sm 0 0 $radius-sm;
+                a { color: var(--fg); text-decoration: none; &:hover { color: var(--accent); } }
             }
-
             td {
-                padding: 0.6em 1.2em;
-                border-right: 1px solid $border;
-                border-top-right-radius: $radius-sm;
-                border-bottom-right-radius: $radius-sm;
+                padding: .55em 1.1em;
+                border-right: 1px solid var(--border);
+                border-radius: 0 $radius-sm $radius-sm 0;
             }
-
-            tr {
-                transition: transform 0.12s ease;
-
-                &:hover th,
-                &:hover td {
-                    background: $lighter;
-                    border-color: $accent;
-                }
-
-                &:hover th a {
-                    color: $accent;
-                }
+            tr:hover {
+                th, td { background: var(--surface-2); border-color: var(--border-strong); }
+                th a { color: var(--accent); }
             }
         }
 
         tfoot {
             text-align: center;
-            padding: 2em;
-            color: $muted;
-            font-family: $mono;
+            td { padding: 2.5em 1em; color: var(--muted); font-family: $mono; }
         }
     }
 }
 
-// function and contexts buttons used in both the table and single pages ------
+// --- tag list (functions / contexts) ---------------------------------------
 
 .tag-list {
     display: flex;
     flex-wrap: wrap;
-    font-size: $small-font-size;
-    list-style: none;
-    column-gap: 0.4em;
-    row-gap: 0.4em;
-    padding: 0;
+    gap: .35em;
     margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .86rem;
 
-    li {
-        a {
-            display: inline-block;
-            padding: 0.25em 0.7em;
-            border: 1px solid $border;
-            border-radius: 999px;
-            font-family: $mono;
-            transition: all 0.15s ease;
-        }
-
-        a:link, a:visited {
-            color: $muted;
-            text-decoration: none;
-        }
-
-        a:hover {
-            color: $background;
-            background: $accent-gradient;
-            border-color: transparent;
-        }
-
-        &.match a {
-            color: $accent;
-            background: $marked;
-            border-color: $accent;
-
-            &[data-matching-contexts]::after {
-                content: " (" attr(data-matching-contexts) ")";
-            }
-        }
-
-        &.inherit a {
-            border-style: dashed;
-        }
+    li a {
+        display: inline-block;
+        padding: .22em .65em;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        font-family: $mono;
+        color: var(--muted);
+        text-decoration: none;
+        transition: all .15s ease;
+        &:hover { color: #fff; background: $accent-gradient; border-color: transparent; }
     }
+    li.match a {
+        color: var(--accent);
+        background: var(--accent-weak);
+        border-color: var(--accent);
+        &[data-matching-contexts]::after { content: " (" attr(data-matching-contexts) ")"; }
+    }
+    li.inherit a { border-style: dashed; }
 }
 
-// function examples ----------------------------------------------------------
+.search-filters.tag-list li a { background: var(--surface-2); }
+
+// --- examples (a)(b)(c) ----------------------------------------------------
 
 .examples {
     display: table;
@@ -677,143 +589,163 @@ h2.function-name {
 
     & > li {
         display: table-row;
-
-        &:before {
+        &::before {
             display: table-cell;
-            font-family: $mono;
-            font-size: $small-font-size;
-            font-weight: bold;
-            color: $accent;
-            width: 3em;
+            width: 2.6em;
+            padding-top: .2em;
             text-align: center;
+            font-family: $mono;
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--accent);
             counter-increment: item;
             content: "(" counter(item, lower-alpha) ")";
         }
     }
 }
 
-// context tabs ---------------------------------------------------------------
+// --- context tabs ----------------------------------------------------------
 
 .contexts {
     display: flex;
     flex-wrap: wrap;
-    margin: 1em 0 1.5em;
+    margin: 1em 0 1.6em;
 
-    // keep the radios out of view but still keyboard-focusable
     input[type=radio] {
         position: absolute;
-        width: 1px;
-        height: 1px;
-        opacity: 0;
-        margin: 0;
+        width: 1px; height: 1px;
+        opacity: 0; margin: 0;
 
         &:checked + label {
-            color: $background;
+            color: #fff;
             background: $accent-gradient;
             border-color: transparent;
             cursor: auto;
         }
-
-        &:focus-visible + label {
-            outline: 2px solid $accent;
-            outline-offset: 2px;
-        }
-
-        &:checked + label + div {
-            display: block;
-        }
+        &:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+        &:checked + label + div { display: block; }
     }
 
     & > label {
-        font-family: $mono;
-        font-size: $small-font-size;
-        margin-right: 0.4em;
-        padding: 0.3em 0.8em;
-        border: 1px solid $border;
+        margin: 0 .4em .4em 0;
+        padding: .3em .8em;
+        border: 1px solid var(--border-strong);
         border-radius: 999px;
+        font-family: $mono;
+        font-size: .85rem;
+        color: var(--muted);
         cursor: pointer;
-        position: relative;
-        color: $muted;
-        transition: all 0.15s ease;
-
-        &:hover {
-            color: $accent;
-            border-color: $accent;
-        }
+        transition: all .15s ease;
+        &:hover { color: var(--accent); border-color: var(--accent); }
     }
 
     & > div {
         display: none;
         flex-basis: 100%;
-        width: 0px;
+        width: 0;
         order: 999;
-        margin-top: 0.9em;
-        padding: 0.25em 1.2em 1em;
-        border: 1px solid $border;
+        margin-top: .9em;
+        padding: .3em 1.2em 1em;
+        border: 1px solid var(--border);
         border-radius: $radius-sm;
-        background: $surface;
+        background: var(--surface);
     }
 }
 
-// description table ----------------------------------------------------------
+// --- description table (functions/contexts reference pages) -----------------
 
 .description-table {
     border-collapse: collapse;
     width: 100%;
-
     tbody {
-        th {
-            white-space: nowrap;
-            text-align: right;
-            color: $accent;
-            font-family: $mono;
-        }
-
-        th, td {
-            border: 1px solid $border;
-            padding: 0.35em 0.7em;
-        }
+        th { white-space: nowrap; text-align: right; color: var(--accent); font-family: $mono; }
+        th, td { border: 1px solid var(--border); padding: .4em .7em; }
     }
 }
 
-// other classes --------------------------------------------------------------
+// --- footer ----------------------------------------------------------------
 
-.accent {
-    color: $accent;
+.site-footer {
+    max-width: $maxw;
+    margin: 0 auto;
+    padding: 2.2rem clamp(1rem, 4vw, 2rem) 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+
+    .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        font-family: $mono;
+        font-weight: 700;
+    }
+    .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem 1.1rem;
+        a { color: var(--muted); text-decoration: none; font-size: .92rem; &:hover { color: var(--accent); } }
+    }
+    .footer-note { color: var(--faint); margin: 0; max-width: 70ch; }
 }
 
-.hidden {
-    display: none;
+// --- utilities -------------------------------------------------------------
+
+.accent { color: var(--accent); }
+.hidden { display: none; }
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
 }
+.small { font-size: .88rem; }
+.centered { text-align: center; }
+.entry-foot { margin-top: 2.5rem; color: var(--muted); span { margin: 0 .4rem; } }
+.small-link { font-family: $mono; }
 
 .logo {
-    $margin: 20px;
     float: right;
-    width: 108px;
-    height: 108px;
-    margin-left: $margin;
-    margin-bottom: $margin;
-    pointer-events: none;
+    width: 92px;
+    height: 92px;
+    margin: 0 0 1rem 1.2rem;
     border-radius: $radius;
-    border: 1px solid $border;
-    background-color: #ffffff;
-    box-shadow: 0 12px 34px -14px $glow;
 }
 
-.small {
-    font-size: $small-font-size;
-    color: $muted;
+// --- accessibility ---------------------------------------------------------
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
-.small-link {
-    font-family: $mono;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-.centered {
-    text-align: center;
+@media (hover: none) {
+    pre .copy-btn { opacity: 1; }
 }
 
-svg.github-corner {
-    fill: $accent;
-    color: $background;
+// --- responsive ------------------------------------------------------------
+
+@media (max-width: 640px) {
+    .site-nav a { display: none; }           // keep header to brand + theme toggle
+    .hero .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+    #gtfobin-table tbody th,
+    #gtfobin-table tbody td { padding: .5em .7em; }
+    #gtfobin-table thead th { padding: .4em .7em; }
+    pre code { font-size: 12px; }
+    .examples > li::before { width: 2em; font-size: .8rem; }
+}
+
+@media (max-width: 400px) {
+    .brand-name { font-size: 1.02rem; }
 }
