@@ -5,3 +5,6 @@
 /_site/
 /linter/.venv/
 /linter/__pycache__/
+
+# Vercel CLI local link metadata
+.vercel
